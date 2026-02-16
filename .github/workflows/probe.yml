@@ -19,30 +19,14 @@ jobs:
           node-version: '18'
 
       - name: Install Dependencies
-        working-directory: ./bluedart-probe
         run: npm ci
 
-      - name: Run Probe
-        working-directory: ./bluedart-probe
-        env:
-          BLUEDART_CLIENT_API_KEY: ${{ secrets.BLUEDART_CLIENT_API_KEY }}
-          BLUEDART_CLIENT_API_SECRET_KEY: ${{ secrets.BLUEDART_CLIENT_API_SECRET_KEY }}
-          BLUEDART_LOGIN_ID: ${{ secrets.BLUEDART_LOGIN_ID }}
-          BLUEDART_TRACKING_LICENCE_KEY: ${{ secrets.BLUEDART_TRACKING_LICENCE_KEY }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: ${{ secrets.AWS_REGION }}
-          S3_BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
-          MONGODB_URI: ${{ secrets.MONGODB_URI }}
-          SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
       - name: Create Google Credentials File
-        working-directory: ./bluedart-probe
         env:
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
         run: echo "$GOOGLE_CREDENTIALS_JSON" > bluedart-sla-a4af7c72fc1a.json
 
       - name: Run Probe
-        working-directory: ./bluedart-probe
         env:
           BLUEDART_CLIENT_API_KEY: ${{ secrets.BLUEDART_CLIENT_API_KEY }}
           BLUEDART_CLIENT_API_SECRET_KEY: ${{ secrets.BLUEDART_CLIENT_API_SECRET_KEY }}
